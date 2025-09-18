@@ -1,0 +1,151 @@
+Test ID,Title,Priority,Goal,You Need First,Test Steps,Clean Up After
+TC_LOGIN_001,Login with valid mobile and OTP,Critical,Verify user can log in with mobile and correct OTP,"- Mobile device
+- Valid Amazon.in account with mobile number
+- Browser/app opened at login page","1. Enter valid mobile number → OTP sent
+2. Enter correct OTP → User is logged in, redirected to homepage","Log out user"
+TC_LOGIN_002,Login with invalid OTP,High,Ensure login fails with wrong OTP,"- Mobile device
+- Valid Amazon.in account
+- Browser/app at login page","1. Enter valid mobile number → OTP sent
+2. Enter incorrect OTP → Error message shown, not logged in","No action needed"
+TC_LOGIN_003,Account recovery via forgot password,High,Verify user can recover account using forgot password,"- Mobile device
+- Amazon.in account with known email/mobile
+- Browser/app at login page","1. Click 'Forgot Password' → Prompt for mobile/email
+2. Enter valid info → OTP sent
+3. Enter OTP, set new password → Password reset, user can log in","Log out user, reset password to original if needed"
+TC_LOGIN_004,Login with expired OTP,Medium,Check system response to expired OTP,"- Mobile device
+- Valid Amazon.in account
+- Browser/app at login page","1. Enter mobile number → OTP sent
+2. Wait for OTP to expire
+3. Enter expired OTP → Error message shown, can request new OTP","No action needed"
+TC_LOGIN_005,Login with international number,Medium,Test login with non-Indian mobile number,"- Mobile device
+- Amazon.in account with international number
+- Browser/app at login page","1. Enter non-Indian mobile number → Error or unsupported message shown","No action needed"
+TC_SEARCH_001,Search for product in Hindi,Critical,Verify Hindi language search returns relevant results,"- Mobile device
+- Amazon.in account
+- Browser/app at search page","1. Enter product name in Hindi (e.g., 'मोबाइल') → Relevant products shown in results","Clear search history"
+TC_SEARCH_002,Voice search for product,High,Ensure voice search works and returns correct results,"- Mobile device with mic
+- Amazon.in account
+- Browser/app at search page","1. Tap voice search icon → Speak product name
+2. Results page shows relevant products","Clear search history"
+TC_SEARCH_003,Filter search by price in rupees,High,Verify price filter works with rupee values,"- Mobile device
+- Amazon.in account
+- Browser/app at search page","1. Search for product
+2. Set price filter in rupees (e.g., ₹500-₹1000) → Only products in range shown","Clear filters"
+TC_SEARCH_004,Search with misspelled Hindi word,Medium,Check search suggestions for misspelled Hindi input,"- Mobile device
+- Amazon.in account
+- Browser/app at search page","1. Enter misspelled Hindi word → Suggestions or relevant results shown","Clear search history"
+TC_SEARCH_005,Search for out-of-stock product,Medium,Test search for product not currently available,"- Mobile device
+- Amazon.in account
+- Browser/app at search page","1. Search for out-of-stock product → Message shown, similar products suggested","Clear search history"
+TC_CART_001,Add item to cart and verify,High,Ensure item is added to cart and visible,"- Mobile device
+- Amazon.in account
+- Item available for sale
+- Browser/app at product page","1. Add item to cart → Item appears in cart, correct price shown","Remove item from cart"
+TC_CART_002,Cart price updates during sale,Critical,Verify cart price updates if sale starts after adding item,"- Mobile device
+- Amazon.in account
+- Sale event scheduled
+- Browser/app at product page","1. Add item to cart before sale
+2. Sale starts → Cart price updates to sale price","Remove item from cart"
+TC_CART_003,Apply valid coupon code,High,Ensure valid coupon applies discount in cart,"- Mobile device
+- Amazon.in account
+- Valid coupon code
+- Browser/app at cart","1. Add item to cart
+2. Apply valid coupon code → Discount applied, total updates","Remove item from cart, clear coupons"
+TC_CART_004,Apply invalid coupon code,Medium,Check error for invalid coupon code,"- Mobile device
+- Amazon.in account
+- Invalid coupon code
+- Browser/app at cart","1. Add item to cart
+2. Apply invalid coupon code → Error message shown, no discount","Remove item from cart, clear coupons"
+TC_CART_005,Add out-of-stock item to cart,Medium,Test adding out-of-stock item to cart,"- Mobile device
+- Amazon.in account
+- Out-of-stock item
+- Browser/app at product page","1. Try to add out-of-stock item → Error shown, not added to cart","No action needed"
+TC_CART_006,Cart with multiple sellers,Medium,Verify cart supports items from multiple sellers,"- Mobile device
+- Amazon.in account
+- Items from different sellers
+- Browser/app at product pages","1. Add items from multiple sellers → All items appear in cart, sellers shown","Remove items from cart"
+TC_PAYMENT_001,Pay with UPI,Critical,Verify UPI payment completes successfully,"- Mobile device
+- Amazon.in account
+- UPI app installed
+- Browser/app at payment page","1. Add item to cart, proceed to payment
+2. Select UPI, complete payment in UPI app → Order placed, confirmation shown","Cancel order, refund if needed"
+TC_PAYMENT_002,Pay with net banking,High,Ensure net banking payment works,"- Mobile device
+- Amazon.in account
+- Net banking enabled
+- Browser/app at payment page","1. Add item to cart, proceed to payment
+2. Select net banking, complete payment → Order placed, confirmation shown","Cancel order, refund if needed"
+TC_PAYMENT_003,Pay with cash on delivery,High,Verify cash on delivery option is available and works,"- Mobile device
+- Amazon.in account
+- COD-eligible address
+- Browser/app at payment page","1. Add item to cart, proceed to payment
+2. Select cash on delivery → Order placed, confirmation shown","Cancel order if needed"
+TC_PAYMENT_004,Pay with EMI (Indian bank),High,Ensure EMI option works with supported Indian banks,"- Mobile device
+- Amazon.in account
+- EMI-eligible card
+- Browser/app at payment page","1. Add item to cart, proceed to payment
+2. Select EMI, choose Indian bank, complete payment → Order placed, EMI details shown","Cancel order, refund if needed"
+TC_PAYMENT_005,UPI payment fails,High,Check error handling for failed UPI payment,"- Mobile device
+- Amazon.in account
+- UPI app installed
+- Browser/app at payment page","1. Add item to cart, proceed to payment
+2. Select UPI, enter wrong UPI or cancel in app → Error shown, can retry","No action needed"
+TC_PAYMENT_006,Payment with expired card,Medium,Test payment with expired card fails,"- Mobile device
+- Amazon.in account
+- Expired card
+- Browser/app at payment page","1. Add item to cart, proceed to payment
+2. Select card, enter expired card details → Error shown, payment not processed","No action needed"
+TC_PAYMENT_007,Pay with international card,Medium,Test payment with non-Indian card,"- Mobile device
+- Amazon.in account
+- International card
+- Browser/app at payment page","1. Add item to cart, proceed to payment
+2. Select card, enter international card details → Error or unsupported message","No action needed"
+TC_CHECKOUT_001,Checkout with valid Indian address,Critical,Verify checkout works with valid Indian address and pin code,"- Mobile device
+- Amazon.in account
+- Valid Indian address
+- Browser/app at checkout","1. Add item to cart, proceed to checkout
+2. Enter valid address and pin code → Address accepted, order placed","Cancel order if needed"
+TC_CHECKOUT_002,Checkout with invalid pin code,High,Check error for invalid pin code at checkout,"- Mobile device
+- Amazon.in account
+- Invalid pin code
+- Browser/app at checkout","1. Add item to cart, proceed to checkout
+2. Enter invalid pin code → Error shown, cannot proceed","No action needed"
+TC_CHECKOUT_003,Checkout with address in Hindi,Medium,Test address entry in Hindi script,"- Mobile device
+- Amazon.in account
+- Address in Hindi
+- Browser/app at checkout","1. Add item to cart, proceed to checkout
+2. Enter address in Hindi → Address accepted, order placed","Cancel order if needed"
+TC_CHECKOUT_004,Checkout with multiple delivery options,Medium,Verify user can select from multiple delivery options,"- Mobile device
+- Amazon.in account
+- Multiple delivery options available
+- Browser/app at checkout","1. Add item to cart, proceed to checkout
+2. View/select delivery options → Selected option applied, order placed","Cancel order if needed"
+TC_CHECKOUT_005,Checkout with address missing landmark,Medium,Test checkout with address missing optional field,"- Mobile device
+- Amazon.in account
+- Address missing landmark
+- Browser/app at checkout","1. Add item to cart, proceed to checkout
+2. Enter address without landmark → Address accepted, order placed","Cancel order if needed"
+TC_ORDERS_001,Track order after purchase,High,Verify user can track order status after purchase,"- Mobile device
+- Amazon.in account with recent order
+- Browser/app at orders page","1. Place order
+2. Go to 'Your Orders', select order → Tracking info shown","Cancel order if needed"
+TC_ORDERS_002,Return item from order,High,Ensure user can initiate return for eligible order,"- Mobile device
+- Amazon.in account with delivered order
+- Browser/app at orders page","1. Go to 'Your Orders', select delivered order
+2. Click 'Return' → Return process starts, confirmation shown","Cancel return if needed"
+TC_ORDERS_003,Download GST invoice,High,Verify GST invoice can be downloaded for business order,"- Mobile device
+- Amazon.in business account with order
+- Browser/app at orders page","1. Place order as business user
+2. Go to 'Your Orders', select order
+3. Click 'Download Invoice' → GST invoice downloaded, correct details shown","Delete downloaded invoice"
+TC_ORDERS_004,Track order with delayed shipment,Medium,Test tracking info for delayed shipment,"- Mobile device
+- Amazon.in account with delayed order
+- Browser/app at orders page","1. Place order with known delay
+2. Go to 'Your Orders', select order → Tracking shows delay, estimated delivery updated","Cancel order if needed"
+TC_ORDERS_005,Return item after return window,Medium,Test return process after return window closes,"- Mobile device
+- Amazon.in account with old order
+- Browser/app at orders page","1. Go to 'Your Orders', select old order
+2. Click 'Return' → Error or message about return window closed","No action needed"
+TC_ORDERS_006,Track order with international shipping,Medium,Test tracking for international orders,"- Mobile device
+- Amazon.in account with international order
+- Browser/app at orders page","1. Place international order
+2. Go to 'Your Orders', select order → Tracking info includes international carrier","Cancel order if needed"

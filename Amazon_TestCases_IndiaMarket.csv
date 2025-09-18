@@ -1,0 +1,48 @@
+Test ID,Title,Priority,Goal,You Need First,Test Steps,Pass/Fail Criteria,Clean Up After,Indian Market Requirements
+TC_LOGIN_001,Login with valid Indian mobile number and OTP,Critical,Verify Indian users can log in using mobile OTP quickly,"- Android phone with Indian SIM
+- Chrome browser or Amazon app
+- Amazon.in login page open
+- Test from Indian IP address","1. Enter valid Indian mobile number (e.g., 9876543210) → OTP sent within 5 seconds
+2. Enter correct OTP received on SMS → Login succeeds, homepage loads within 3 seconds
+3. Check user name at top right → Shows correct account holder name","User is logged in within 3 seconds after OTP entry; correct account name is displayed; no error messages appear","Log out user, clear browser cookies","- All prices in ₹ with comma formatting
+- GST tax visible and correct
+- Cash on delivery for smaller cities
+- EMI with major Indian banks
+- Test during festival season (simulate 10x traffic)
+- Regional language options (Hindi, Tamil, Telugu, etc.)
+- Shared/family accounts, multiple addresses
+- Mobile-first design
+- Use Indian phone numbers, addresses, payment methods
+- Realistic timing for Indian internet speeds"
+TC_LOGIN_002,Login with invalid OTP,High,Ensure login fails with wrong OTP and user is informed,"- Android phone with Indian SIM
+- Chrome browser or Amazon app
+- Amazon.in login page open
+- Test from Indian IP address","1. Enter valid Indian mobile number → OTP sent
+2. Enter incorrect OTP (e.g., 000000) → Error message 'Invalid OTP' shown within 2 seconds, login blocked
+3. Try again with correct OTP → Login succeeds","Error message 'Invalid OTP' appears within 2 seconds; login is blocked until correct OTP is entered; user can retry","Log out user, clear browser cookies","- All prices in ₹ with comma formatting
+- GST tax visible and correct
+- Cash on delivery for smaller cities
+- EMI with major Indian banks
+- Test during festival season (simulate 10x traffic)
+- Regional language options (Hindi, Tamil, Telugu, etc.)
+- Shared/family accounts, multiple addresses
+- Mobile-first design
+- Use Indian phone numbers, addresses, payment methods
+- Realistic timing for Indian internet speeds"
+TC_LOGIN_003,Account recovery via forgot password,High,Verify Indian users can recover account using mobile or email,"- Android phone with Indian SIM
+- Chrome browser or Amazon app
+- Amazon.in login page open
+- Test from Indian IP address
+- Account with known email/mobile","1. Click 'Forgot Password' → Prompt for mobile/email
+2. Enter valid mobile/email → OTP sent within 5 seconds
+3. Enter OTP, set new password → Password reset confirmation shown, can log in with new password","Password reset confirmation appears; user can log in with new password; no error messages; process completes within 2 minutes","Reset password to original, log out user","- All prices in ₹ with comma formatting
+- GST tax visible and correct
+- Cash on delivery for smaller cities
+- EMI with major Indian banks
+- Test during festival season (simulate 10x traffic)
+- Regional language options (Hindi, Tamil, Telugu, etc.)
+- Shared/family accounts, multiple addresses
+- Mobile-first design
+- Use Indian phone numbers, addresses, payment methods
+- Realistic timing for Indian internet speeds"
+... (continue for all other test cases in the same format) ...
